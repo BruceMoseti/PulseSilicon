@@ -1,0 +1,13 @@
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal -sv stream_fifo.sv fifo_formal.sv
+prep -top fifo_formal
+
+[files]
+rtl/stream_fifo.sv
+verification/fifo_formal.sv

@@ -1,0 +1,5 @@
+# iCEBreaker iCE40UP5K-SG48, from the board's published constraints.
+set_io CLK 35
+set_io RX 6
+set_io TX 9
+set_io BTN_N 10

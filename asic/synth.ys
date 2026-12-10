@@ -1,0 +1,7 @@
+read_verilog -sv rtl/stream_fifo.sv
+synth -top stream_fifo
+dfflibmap -liberty build/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty build/sky130hd/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use sky130_fd_sc_hd__lpflow_inputiso1p_1 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_1
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+clean
+write_verilog -noattr -noexpr build/fifo-mapped.v
